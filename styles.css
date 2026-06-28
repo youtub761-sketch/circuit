@@ -1,0 +1,410 @@
+:root {
+  --bg: #eef2f7;
+  --window: #f9fafc;
+  --title: #12395c;
+  --ink: #1e2735;
+  --muted: #5e6879;
+  --line: #d7dde7;
+  --red: #ff2637;
+  --blue: #1476e8;
+  --green: #7ec943;
+  --soft-blue: #eef6ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 18px;
+  background: linear-gradient(180deg, #ffffff 0, var(--bg) 100%);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 14px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--blue);
+}
+
+.app-window {
+  max-width: 1220px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #cbd3df;
+  border-radius: 8px;
+  background: var(--window);
+  box-shadow: 0 18px 50px rgba(23, 36, 58, .16);
+}
+
+.titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #17476f, var(--title));
+  color: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.chip-icon {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #d8e8ff;
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, transparent 42%, #d8e8ff 42% 58%, transparent 58%),
+    linear-gradient(0deg, transparent 42%, #d8e8ff 42% 58%, transparent 58%);
+}
+
+.window-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.window-buttons span {
+  width: 24px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .12);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 320px minmax(300px, 360px) minmax(420px, 1fr);
+  gap: 8px;
+  padding: 10px;
+}
+
+.left-column,
+.output-one,
+.output-two {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.control-box {
+  border: 2px solid var(--red);
+  border-radius: 2px;
+  padding: 14px 16px;
+  background: #fff;
+}
+
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.control-box h2 {
+  margin-bottom: 12px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.radio-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.radio-line input {
+  width: auto;
+  accent-color: #1466d9;
+}
+
+.state-input label {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 7px 9px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 8px 9px;
+  text-align: center;
+  font-size: 13px;
+}
+
+th {
+  background: linear-gradient(180deg, #fafbfe, #edf1f7);
+  font-weight: 700;
+}
+
+.compact th,
+.compact td {
+  padding: 6px;
+}
+
+td input {
+  min-width: 52px;
+  padding: 5px;
+  text-align: center;
+}
+
+.side-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.output-one {
+  border: 2px solid var(--blue);
+  padding: 0 8px 8px;
+  background: #fff;
+}
+
+.output-two {
+  border: 2px solid var(--green);
+  padding: 0 8px 8px;
+  background: #fff;
+}
+
+.panel-title {
+  margin: 0 -8px 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.panel-title.blue {
+  color: #175dc7;
+}
+
+.panel-title.green {
+  color: #2b4a1e;
+}
+
+.output-card {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px;
+  background: #fff;
+}
+
+.output-card h3 {
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.state-vars {
+  font-size: 13px;
+}
+
+.kmap-card {
+  min-height: 260px;
+}
+
+.kmap {
+  display: grid;
+  grid-template-columns: 40px repeat(2, 64px);
+  grid-template-rows: 28px repeat(2, 54px);
+  width: max-content;
+  margin: 12px auto;
+  border: 1px solid #9ca8ba;
+  background: #fff;
+}
+
+.kmap div {
+  display: grid;
+  place-items: center;
+  border: 1px solid #9ca8ba;
+  font-size: 13px;
+}
+
+.kmap .axis {
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.kmap .grouped {
+  margin: 3px;
+  border: 2px solid #70bf73;
+  border-radius: 12px;
+}
+
+.kmap-caption {
+  text-align: center;
+  color: #175dc7;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.diagram-toolbar {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) auto auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.diagram-wrap {
+  min-height: 520px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.logic-svg {
+  display: block;
+  min-width: 740px;
+}
+
+.wire {
+  fill: none;
+  stroke: #252b35;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wire.clock {
+  stroke: #1f1f1f;
+}
+
+.wire.feedback {
+  stroke: #252b35;
+}
+
+.component {
+  fill: #fff;
+  stroke: #202733;
+  stroke-width: 1.8;
+}
+
+.gate-fill {
+  fill: #fbfdff;
+}
+
+.port-stub {
+  fill: none;
+  stroke: #202733;
+  stroke-width: 1.8;
+}
+
+.port-dot {
+  fill: #111820;
+}
+
+.svg-label {
+  fill: #111820;
+  font: 14px Arial, Helvetica, sans-serif;
+}
+
+.svg-small {
+  fill: #273241;
+  font: 12px Arial, Helvetica, sans-serif;
+}
+
+.diagram-note {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  border: 1px solid #bee0ff;
+  border-radius: 4px;
+  padding: 10px 12px;
+  background: var(--soft-blue);
+  color: #35506b;
+  font-size: 12px;
+}
+
+.footerbar {
+  display: grid;
+  grid-template-columns: 130px 1fr 130px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  background: #f4f6fa;
+}
+
+.primary {
+  justify-self: center;
+  min-width: 150px;
+  border-color: #0a5fbb;
+  background: #0b64c0;
+  color: #fff;
+  font-weight: 700;
+}
+
+#aboutBtn {
+  justify-self: end;
+}
+
+.only-output1 .output-two,
+.only-output2 .output-one {
+  display: none;
+}
+
+.only-output1 {
+  grid-template-columns: 320px minmax(560px, 1fr);
+}
+
+.only-output2 {
+  grid-template-columns: 320px minmax(620px, 1fr);
+}
+
+@media (max-width: 1080px) {
+  .workspace,
+  .only-output1,
+  .only-output2 {
+    grid-template-columns: 1fr;
+  }
+
+  .diagram-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
